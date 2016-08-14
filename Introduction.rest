@@ -1,1 +1,0 @@
-**uniRW** is a universal reader and writer package for stateful data file processing.
