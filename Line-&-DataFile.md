@@ -1,5 +1,4 @@
-## Line & DataFile
-### Line
+## Line
 A line object describes the delimiter and assigns name to each columns.
 ```python
 line = Line('<delimiter/regular expression>', {<name>: <column number>})
@@ -37,7 +36,7 @@ Clear header and line stored:
 ```
 comma_line.clear()
 ```
-### DataFile
+## DataFile
 A data file object describes the file name, the line object, and the line number of header (if any).
 ```python
 data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting from 0)>)
