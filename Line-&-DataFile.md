@@ -2,7 +2,10 @@
 ### Line
 A line object describes the delimiter and assigns name to each columns.
 ```python
-Line('<delimiter/regular expression>', {<name>: <column number>})
+line = Line('<delimiter/regular expression>', {<name>: <column number>})
+#  Attributes
+line.delimiter  # '<delimiter/regular expression>'
+line.name_col_dict  # {<name>: <column number>}
 ```
 For example, (users should try splitting line by the delimiter or regex before defining the line object.)
 ```Python
@@ -35,8 +38,23 @@ Clear header and line stored:
 comma_line.clear()
 ```
 ### DataFile
-A data file object describes the file name, the line structures, and the line number of header (if any).
+A data file object describes the file name, the line object, and the line number of header (if any).
 ```python
-DataFile('<file name/path>', <Line>, <header lineno>) 
+data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting from 0)>)
+# Attributes
+data_file.file_name  # '<file name/path>'
+data_file.line  # <Line object>
+data_file.header_lineno  # <header lineno>
 ```
-## OutputLine & OutputFile
+Specifying the header line number allows the reader automatically set up `name_col_dict` for the line object.
+```python
+# data/example1.csv:
+#     Name,Subject,Grade,Rank
+#     Alice,Math,4.0,1
+example_file1 = DataFile('data/example1.csv', Line(','), 0)
+# data/example2.csv:
+#     xxxx (some descriptions)
+#     Name  Subject Grade  Rank
+#     Alice  Math 4.0  1
+example_file2 = DataFile('data/example2.csv', Line('\s+'), 1)
+```
