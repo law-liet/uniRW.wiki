@@ -20,7 +20,8 @@ Set header from a raw data line:
 comma_line = Line(',')
 comma_line.store('Name,Subject,Grade,Rank')  # store a raw data line
 comma_line.set_header()
-# the above is the same as: comma_line = Line(',', {'Name': 0, 'Subject': 1, 'Grade': 2, 'Rank': 3})
+# the above is the same as: 
+#    comma_line = Line(',', {'Name': 0, 'Subject': 1, 'Grade': 2, 'Rank': 3})
 ```
 Dictionary-like access of current stored line:
 ```Python
