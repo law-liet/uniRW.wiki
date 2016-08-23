@@ -24,7 +24,7 @@ state['count']  # 1
 state['count'] += 1 # raise KeyError
 ```
 
-The only recommended way to change the state is inside update function, called by the [reader](). The input feed to update function in the reader is the current state and the current line being read in a [Line](https://github.com/law-liet/uniRW/wiki/Input) object.
+The only recommended way to change the state is inside update function, called by the [reader](https://github.com/law-liet/uniRW/wiki/HReader). The input feed to update function in the reader is the current state and the current line being read in a [Line](https://github.com/law-liet/uniRW/wiki/Input) object.
 
 ```Python 
 def update(state, line):

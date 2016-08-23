@@ -16,6 +16,6 @@ Welcome to the uniRW wiki!
   - [uniRW.Value](https://github.com/law-liet/uniRW/wiki/Value)
   - [uniRW.StateValue](https://github.com/law-liet/uniRW/wiki/Value)
   - [uniRW.Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy)
-  - uniRW.HReader
-  - uniRW.HWriter
+  - [uniRW.HReader](https://github.com/law-liet/uniRW/wiki/HReader)
+  - [uniRW.HWriter](https://github.com/law-liet/uniRW/wiki/HWriter)
   - uniRW.util

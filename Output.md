@@ -16,7 +16,7 @@ output_line.get_line(['Alice', 'Math', '4.0', '1'])  # '$Alice,Math,4.0,1\n'
 ```
 
 ## OutputFile
-An OutputFile object describes the file name, the output line, header, foreword and epilogue of an output file which a [writer]() writes to.
+An OutputFile object describes the file name, the output line, header, foreword and epilogue of an output file which a [writer](https://github.com/law-liet/uniRW/wiki/HWriter) writes to.
 
 ```Python
 output_file = OutputFile('<file name/path>', <OutputLine object>, [<header>], [<foreword>], [<epilogue>])
@@ -27,9 +27,9 @@ output_file.foreword  # [<foreword>] with default []
 output_file.epilogue  # [<epilogue>] with default []
 ```
 
-The [writer]() will print the `foreword`, one element a line, at the beginning of the output file.
-Then if `header` is not specified, the [writer]() will print the names of columns.
-The [writer]() will print the `epilogue`, one element a line, at the end of the output file.
+The [writer](https://github.com/law-liet/uniRW/wiki/HWriter) will print the `foreword`, one element a line, at the beginning of the output file.
+Then if `header` is not specified, the [writer](https://github.com/law-liet/uniRW/wiki/HWriter) will print the names of columns.
+The [writer](https://github.com/law-liet/uniRW/wiki/HWriter) will print the `epilogue`, one element a line, at the end of the output file.
 
 ```Python
 # output/new_example.csv:

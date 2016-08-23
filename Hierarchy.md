@@ -61,7 +61,7 @@ Some terms:
 
 ## Methods
 
-The following methods are usually called by the [reader]() or [writer]().
+The following methods are usually called by the [reader](https://github.com/law-liet/uniRW/wiki/HReader) or [writer](https://github.com/law-liet/uniRW/wiki/HWriter).
 
 ### check
 

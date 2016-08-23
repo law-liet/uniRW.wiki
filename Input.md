@@ -48,7 +48,7 @@ comma_line.clear()
 ```
 
 ## DataFile
-A DataFile object describes the file name, the line object, and the line number of header (if any) of a data file that a [reader]() reads
+A DataFile object describes the file name, the line object, and the line number of header (if any) of a data file that a [reader](https://github.com/law-liet/uniRW/wiki/HReader) reads
 
 ```python
 data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting from 0)>)
@@ -58,7 +58,7 @@ data_file.line  # <Line object>
 data_file.header_lineno  # <header lineno> with default -1
 ```
 
-Specifying the header line number allows the [reader]() automatically set up `name_col_dict` for the line object.
+Specifying the header line number allows the [reader](https://github.com/law-liet/uniRW/wiki/HReader) automatically set up `name_col_dict` for the line object.
 
 ```python
 # data/example1.csv:
