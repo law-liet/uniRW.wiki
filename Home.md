@@ -13,9 +13,9 @@ Welcome to the uniRW wiki!
   - [uniRW.DataFile](https://github.com/law-liet/uniRW/wiki/Input#datafile)
   - [uniRW.OutputFile](https://github.com/law-liet/uniRW/wiki/Output#outputfile)
   - [uniRW.State](https://github.com/law-liet/uniRW/wiki/State)
-  - [uniRW.Value](https://github.com/law-liet/uniRW/wiki/Value-&-Hierarchy#value--statevalue)
-  - [uniRW.StateValue](https://github.com/law-liet/uniRW/wiki/Value-&-Hierarchy#value--statevalue)
-  - [uniRW.Hierarchy](https://github.com/law-liet/uniRW/wiki/Value-&-Hierarchy#hierarchy)
+  - [uniRW.Value](https://github.com/law-liet/uniRW/wiki/Value)
+  - [uniRW.StateValue](https://github.com/law-liet/uniRW/wiki/Value)
+  - [uniRW.Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy)
   - uniRW.HReader
   - uniRW.HWriter
   - uniRW.util
