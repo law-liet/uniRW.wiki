@@ -1,5 +1,5 @@
 ## Line
-A line object describes the delimiter and assigns name to each columns.
+A line object describes the delimiter and assigns name to each columns of each lines in a data file.
 ```python
 line = Line('<delimiter/regular expression>', {<name>: <column number>})
 #  Attributes
@@ -38,7 +38,7 @@ Clear header and line stored:
 comma_line.clear()
 ```
 ## DataFile
-A data file object describes the file name, the line object, and the line number of header (if any).
+A data file object describes the file name, the line object, and the line number of header (if any) of a data file that a [reader]() reads
 ```python
 data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting from 0)>)
 # Attributes
@@ -46,7 +46,7 @@ data_file.file_name  # '<file name/path>'
 data_file.line  # <Line object>
 data_file.header_lineno  # <header lineno>
 ```
-Specifying the header line number allows the reader automatically set up `name_col_dict` for the line object.
+Specifying the header line number allows the [reader]() automatically set up `name_col_dict` for the line object.
 ```python
 # data/example1.csv:
 #     Name,Subject,Grade,Rank
