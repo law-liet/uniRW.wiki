@@ -26,19 +26,3 @@ grade = Value(
     post_map_f=lambda _, x: mean(x),  # taking the average
     post_reduce_f=max,  # taking the max across files
 )
-```
-
-## Hierarchy
-
-### Spec
-- **Spec 1**:
-- **Spec 2**:
-- **Spec 3**:
-
-### apply_post_map
-
-### traverse
-
-### merge
-
-### flatten
