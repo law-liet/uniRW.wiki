@@ -1,0 +1,1 @@
+A state object defines an initial state and a update function that update the state as the reader read through each line.
