@@ -1,7 +1,7 @@
 A state object defines an initial state and a update function that update the state as the reader read through each line.
 
 ```Python
-state = State({<inititial state>}, <update function>)
+state = State({<inititial state (dict)>}, <update function>)
 state.update_func  # <update function>: State * Line -> () with default 'doing nothing' function.
 ```
 

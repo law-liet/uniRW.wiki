@@ -55,7 +55,7 @@ data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting
 # Attributes
 data_file.file_name  # '<file name/path>'
 data_file.line  # <Line object>
-data_file.header_lineno  # <header lineno>
+data_file.header_lineno  # <header lineno> with default -1
 ```
 
 Specifying the header line number allows the [reader]() automatically set up `name_col_dict` for the line object.
