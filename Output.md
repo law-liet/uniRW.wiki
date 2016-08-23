@@ -1,5 +1,5 @@
 ## OutputLine
-An output line object describes the delimiter, starting character and ending character of a data line that will be written.
+An output line object describes the delimiter, starting character and ending character of a data line that will be written to an output file.
 
 ```Python
 output_line = OutputLine('<delimiter>', '<starting character>', '<ending character>')
@@ -15,7 +15,7 @@ output_line = OutputLine(',', '$')
 output_line.get_line(['Alice', 'Math', '4.0', '1'])  # '$Alice,Math,4.0,1\n'
 ```
 ## OutputFile
-An output file object describes the file name, the output line, header, foreword and epilogue.
+An output file object describes the file name, the output line, header, foreword and epilogue of an output file which a [writer]() writes to.
 
 ```Python
 output_file = OutputFile('<file name/path>', <OutputLine object>, [<header>], [<foreword>], [<epilogue>])
