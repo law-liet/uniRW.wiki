@@ -33,12 +33,12 @@ A similar question to ask is how we want to store the data for convenient usage.
 In python, dictionaries are convenient structures for expressing key-value or hierarchical relationships of data. Also, dictionary comprehension allows easy structure transformations. So, I think python dictionary is a reasonable choice for storing the data.
 ```
 {
-    'Alice': {
-        'Math': {
-            'Grade': 4.0,
-             'Rank': 1
-        }
-    }
+  'Alice': {
+      'Math': {
+          'Grade': 4.0,
+          'Rank': 1
+      }
+  }
 }
 ```
 ### Q2.1 What is a simple reading? (transformation or mapping)
