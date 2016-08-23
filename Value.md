@@ -27,15 +27,3 @@ grade = Value(
     post_reduce_f=max,  # taking the max across files
 )
 ```
-
-## Hierarchy
-
-### Spec
-
-### apply_post_map
-
-### traverse
-
-### merge
-
-### flatten
