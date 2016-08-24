@@ -30,6 +30,7 @@ Writing procedure:
 There is also a method called `write_flat` which is the same as `write` except for replacing `value_hierarchy` with `value_hierarchy` flattened by `Hierarchy.flatten`.
 
 ```Python
+# Example:
 hierarchy_spec = {name: {subject: [grade, rank]}}
 value_line = [name, subject, grade, rank]
 example_dict = {'Alice': {'Math': {'Grade': 4.0, 'Rank': 1}, 'CS': {'Grade': 3.8, 'Rank': 2}},
