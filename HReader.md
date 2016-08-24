@@ -3,10 +3,10 @@ Take a look at [General Idea](https://github.com/law-liet/uniRW/wiki/General-Ide
 A HReader reads through data files and generates a dictionary with respect the given hierarchy specification.
 
 ```Python
-HReader(<hierarchy spec>, state=<state (State)>, filter_f=<filter predictate>)
-HReader.hierarchy_spec  # hierarchy specification for storing the data
-HReader.state  # the evolving state with default State({})
-HReader.filter_f  # the predicate for filtering: State * Line -> bool, with default always returning true.
+reader = HReader(<hierarchy spec>, state=<state (State)>, filter_f=<filter predictate>)
+reader.hierarchy_spec  # hierarchy specification for storing the data
+reader.state  # the evolving state with default State({})
+reader.filter_f  # the predicate for filtering: State * Line -> bool, with default always returning true.
 ```
 
 ## Read One File
