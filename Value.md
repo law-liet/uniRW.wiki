@@ -28,7 +28,16 @@ grade = Value(
     post_map_f=lambda _, x: mean(x),  # taking the average
     post_reduce_f=max,  # taking the max across files
 )
+```
+Suppose the lines of a file are ranked, we want to record the rank.
+```Python
+# suppose the lines are in descending order.
+def update(state, _):
+    state['Rank'] += 1
 
+state = State({'Rank': 0}, update)
+
+# Then we may have this state value.
 rank = StateValue(
     name='Rank',  # feed state['Rank']
     reduce_f=min  # record the highest rank
