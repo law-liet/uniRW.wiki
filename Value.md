@@ -22,9 +22,14 @@ from operator import add
 from numpy import mean
 
 grade = Value(
-    name='Grade',
+    name='Grade',  # feed line['Grade']
     map_f=lambda _, x: [float(x)],  # convert to a list of float
     reduce_f=add,  # append the lists of grades
     post_map_f=lambda _, x: mean(x),  # taking the average
     post_reduce_f=max,  # taking the max across files
+)
+
+rank = StateValue(
+    name='Rank',  # feed state['Rank']
+    reduce_f=min  # record the highest rank
 )
