@@ -23,4 +23,5 @@ Welcome to the uniRW wiki!
 
 ## Tips
 - Make sure every function type check.
-- Be flexible on deciding what (`tuple`, `list', etc) to store.
+- Be flexible on deciding what (`tuple`, `list`, etc) to store.
+- Try to process as much as possible using the reader.
