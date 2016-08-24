@@ -147,6 +147,13 @@ value_hierarchy  # {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}}}
 # line2: "Alice,CS,2,3.8"
 Hierarchy.traverse(hierarchy_spec, line2, State({}), value_hierarchy)
 value_hierarchy  # {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}, 'CS': {'Rank': 2, 'Grade': 3.8}}}
+#
+# suppose rank is a state value
+hierarchy_spec = {name: {subject: [rank, grade]}}
+# line: "Alice,Math,4.0"
+value_hierarchy = {}
+Hierarchy.traverse(hierarchy_spec, line1, State({'Rank': 2}), value_hierarchy)
+value_hierarchy  # {'Alice': {'Math': {'Rank': 2, 'Grade': 4.0}}}
 ```
 
 ### flatten
