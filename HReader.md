@@ -1,5 +1,7 @@
 Take a look at [General Idea](https://github.com/law-liet/uniRW/wiki/General-Idea), [Input](https://github.com/law-liet/uniRW/wiki/Input), and [Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy) first.
 
+A HReader reads through data files and generates a dictionary with respect the given hierarchy specification.
+
 ```Python
 HReader(<hierarchy spec>, state=<state (State)>, filter_f=<filter predictate>)
 HReader.hierarchy_spec  # hierarchy specification for storing the data
