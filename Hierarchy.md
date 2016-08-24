@@ -1,4 +1,4 @@
-Take a look at the [general idea](https://github.com/law-liet/uniRW/wiki/General-Idea) first.
+Take a look at the [general idea](https://github.com/law-liet/uniRW/wiki/General-Idea), and [Value](https://github.com/law-liet/uniRW/wiki/Value) first.
 
 ## Type
 
@@ -136,7 +136,7 @@ Hierarchy.traverse(
 )
 ```
 
-Store the values with transformations (apply `map_f`) in the [line](https://github.com/law-liet/uniRW/wiki/Input#line) in the input dictionary by traversing the hierarchy. Apply merge when values collide.
+Store the values with transformations (apply `map_f`) in the [line](https://github.com/law-liet/uniRW/wiki/Input#line) or in the [state](https://github.com/law-liet/uniRW/wiki/State) in the input dictionary (depending on whether it is a [Value](https://github.com/law-liet/uniRW/wiki/Value) or [StateValue](https://github.com/law-liet/uniRW/wiki/Value)) by traversing the hierarchy. Apply merge when values collide.
 
 ```Python
 hierarchy_spec = {name: {subject: [rank, grade]}}
