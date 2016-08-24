@@ -18,4 +18,9 @@ Welcome to the uniRW wiki!
   - [uniRW.Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy)
   - [uniRW.HReader](https://github.com/law-liet/uniRW/wiki/HReader)
   - [uniRW.HWriter](https://github.com/law-liet/uniRW/wiki/HWriter)
-  - uniRW.util
+  - [uniRW.util](https://github.com/law-liet/uniRW/blob/master/uniRW/util.py)
+
+
+## Tips
+- Make sure every function type check.
+- Be flexible on deciding what (`tuple`, `list', etc) to store.

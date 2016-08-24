@@ -72,7 +72,11 @@ Hierarchy.check(<hierarchy spec>)  # checks whether input is valid according to 
 ### apply post map
 
 ```Python
-Hierarchy.apply_post_map(<hierarchy spec>, <state for post_map>, <value hierarchy (dict)>)
+Hierarchy.apply_post_map(
+    hierarchy_spec=<hierarchy spec>, 
+    state=<state for post_map>, 
+    value_hierarchy=<value hierarchy (dict)>
+)
 ```
 
 Apply post_map to every value at the "leaf" of value hierarchy.
@@ -89,11 +93,11 @@ value_hierarchy == {'Alice': {'Math': {'Rank': 2, 'Grade': 5.0}}}  # True
 
 ```Python
 Hierarchy.merge(
-    <hierarchy spec>, 
-    <value hierarchy1 (dict)>, 
-    <value hierarchy2 (dict)>, 
-    <apply post or not (bool)>, 
-    <state maybe used in post map>
+    hierarchy_spec=<hierarchy spec>, 
+    value_hierarchy1=<value hierarchy1 (dict)>, 
+    value_hierarchy2=<value hierarchy2 (dict)>, 
+    post=<apply post or not (bool)>, 
+    state=<state maybe used in post map (State)>
 )
 ```
 
@@ -124,7 +128,12 @@ merged_hierarchy == {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}}
 ### traverse
 
 ```Python
-Hierarchy.traverse(<hierarchy spec>, <line>, <current state>, <value hierarchy>)
+Hierarchy.traverse(
+    hierarchy_spec=<hierarchy spec>, 
+    line=<line (Line or dict)>, 
+    current_state=<current state (State)>, 
+    value_hierarchy=<value hierarchy (dict)>
+)
 ```
 
 Store the values with transformations (apply `map_f`) in the [line](https://github.com/law-liet/uniRW/wiki/Input#line) in the input dictionary by traversing the hierarchy. Apply merge when values collide.
@@ -143,7 +152,7 @@ value_hierarchy  # {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}, 'CS': {'Rank': 
 ### flatten
 
 ```Python
-Hierarchy.flatten(<hierarchy spec>, <value hierarchy>)
+Hierarchy.flatten(<hierarchy spec>, <value hierarchy (dict)>)
 ```
 
 Convert a value hierarchy to a list of all "branches" with respect to a hierarchy specification.

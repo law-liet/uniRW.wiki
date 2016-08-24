@@ -49,4 +49,5 @@ some_list.append(1)
 state['list']  # [1]
 ```
 
+The state can be hacked to record theoretically everything in the data file. Think more about the data interaction (map/reduce/filter), instead of hacking the state.
 

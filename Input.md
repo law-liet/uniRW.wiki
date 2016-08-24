@@ -51,7 +51,7 @@ comma_line.clear()
 A DataFile object describes the file name, the line object, and the line number of header (if any) of a data file that a [reader](https://github.com/law-liet/uniRW/wiki/HReader) reads
 
 ```python
-data_file = DataFile('<file name/path>', <Line object>, <header lineno (starting from 0)>)
+data_file = DataFile('<file name/path>', <Line object>, <header lineno starting from 0)>)
 # Attributes
 data_file.file_name  # '<file name/path>'
 data_file.line  # <Line object>

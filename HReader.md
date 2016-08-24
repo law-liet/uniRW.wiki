@@ -1,1 +1,33 @@
+Take a look at [General Idea](https://github.com/law-liet/uniRW/wiki/General-Idea), [Input](https://github.com/law-liet/uniRW/wiki/Input), and [Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy) first.
+
+## Reader
+
+```Python
+HReader(<hierarchy spec>, state=<state (State)>, filter_f=<filter predictate>)
+HReader.hierarchy_spec  # hierarchy specification for storing the data
+HReader.state  # the evolving state with default State({})
+HReader.filter_f  # the predicate for filtering: State * Line -> bool, with default always returning true.
+```
+
 ## Read
+```Python
+HReader(<hierarchy spec>, <state>, <filter_f>).read(
+  data_file=<data file (DataFile)>, 
+  mode=<open file mode>,  # default w
+  apply_post_map=<apply post map or not (bool)>,  # default False
+  carry_state=<mutate the input state or not>  # default False
+)
+```
+
+The whole reading procedure:
+
+1.  Open the data file.
+2.  Read a line.
+3.  Check `line number == header line number (data_file.header_lineno)`. If `True`, run `data_file.line.set_header()`.
+4.  Update the state by calling `state.update`.
+5.  Apply `filter_f` predicate. Filter out this line if return `False`.
+6.  Store the current data line in `data_file.line` object.
+7.  Traverse the line with respect to hierarchy spec and store it, using `Hierarchy.traverse` 
+Repeat 2 ~ 7 until finish.
+8.  If `apply_post_map` is `True`, apply `Hierarchy.apply_post_map`.
+9.  Return the value hierarchy dictionary.
