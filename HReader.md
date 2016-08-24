@@ -1,7 +1,5 @@
 Take a look at [General Idea](https://github.com/law-liet/uniRW/wiki/General-Idea), [Input](https://github.com/law-liet/uniRW/wiki/Input), and [Hierarchy](https://github.com/law-liet/uniRW/wiki/Hierarchy) first.
 
-## Reader
-
 ```Python
 HReader(<hierarchy spec>, state=<state (State)>, filter_f=<filter predictate>)
 HReader.hierarchy_spec  # hierarchy specification for storing the data
@@ -9,7 +7,7 @@ HReader.state  # the evolving state with default State({})
 HReader.filter_f  # the predicate for filtering: State * Line -> bool, with default always returning true.
 ```
 
-## Read
+## Read One File
 ```Python
 HReader(<hierarchy spec>, <state>, <filter_f>).read(
   data_file=<data file (DataFile)>, 
@@ -31,3 +29,27 @@ The whole reading procedure:
 Repeat 2 ~ 7 until finish.
 8.  If `apply_post_map` is `True`, apply `Hierarchy.apply_post_map`.
 9.  Return the value hierarchy dictionary.
+
+```Python
+# data/example.csv:
+#     Name,Subject,Grade,Rank
+#     ...
+hierarchy_spec = {name: {subject: [grade, rank]}}
+example_file = DataFile('data/example.csv', Line(','), header_lineno=0)
+value_hierarchy = HReader(hierarchy_spec).read(example_file)
+value_hierarchy  # something like:
+#  {'Alice': {'Math': {'Grade': 4.0, 'Rank': 1}, 'CS': {'Grade': 3.8, 'Rank': 2}},
+#   'Bob': {'Math': {'Grade': 3.5, 'Rank': 2}, 'CS': {'Grade': 4.0, 'Rank': 1}}
+```
+
+## Read Multiple Files
+
+```Python
+HReader(<hierarchy spec>, <state>, <filter_f>).read_all(
+  data_files=[<data file (DataFile)>], 
+  mode=<open file mode>,  # default w
+  carry_state=<carry the state across files or not>  # default False
+)
+```
+
+Read a file in the list at a time. Then merge all produced value hierarchies with `Hierarchy.merge` where the argument `post=True`.
