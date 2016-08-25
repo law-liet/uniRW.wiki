@@ -17,7 +17,7 @@ Alice   Math       4.0      1
 Bob     CS         3.8      2
 ```
 
-Moreover, some files may not even have a consistent delimiter, such as varied spaces.
+Moreover, some files may not even have a consistent delimiter, such as varied spaces. Each line has to be split by a regular expression (`\s+` in this case). 
 ```
 Name  Subject    Grade   Rank
 Alice  Math   4.0     1
@@ -45,10 +45,50 @@ In python, dictionaries are convenient structures for expressing key-value or hi
 
 Most of the time, we want to transform a data value before storing in our dictionary. For example, we want to convert every number from raw `str` type to `float` type or `int` type, or we want to remove some useless characters. Generally, we want to define how to transform each data value depending on the context.
 
+```Python
+# Name,Rank,Grade
+# Alice,1,4.0
+{'Alice': 
+  {
+    'Rank': 1,  # instead of raw string '1'
+    'Grade': 4.0  # instead of raw string '4.0'
+  }
+}
+```
+
 ### Q2.2 What is a slightly more complicated reading? (reduction)
 
 Usually, we may also have data value collisions depending on how we store the data. For example, a student may have multiple grades in the same grade book. We need to decide how to deal with multiple grade values, such as only recording the maximum, or recording a list containing or the grades. Generally, we need to define how to reduce colliding values into one to be stored.
 
+```Python
+# Name,Rank,Grade
+# Alice,1,4.0
+# Alice,2,3.8
+{'Alice': 
+  {
+    'Rank': 1,  # min(1, 2)
+    'Grade': 4.0  # max(3.8, 4.0)
+  }
+}
+```
+
 ### Q2.3 What is a even more complicated reading? (state)
 
 Sometimes, not uncommonly, we need to read something outside of each line of the data files. For example, some data files contains lines sorted in some order, and we may need to record the rank of each line based on the position of each line instead of the data values. In this case, we need to keep track of the line number. Also, sometimes how we process the current line depending on the lines we processed previously. In this case, we also need to keep track of something during reading. Generally, we may want to define an evolving state as we read the file line by line.
+
+```Python
+# Name,Grade
+# Alice,4.0  
+# Bob,3.8
+{'Alice': 
+  {
+    'Rank': 1,  # line number 1
+    'Grade': 4.0
+  },
+ 'Bob': 
+  {
+    'Rank': 2,  # line number 2
+    'Grade': 3.8
+  },
+}
+```
