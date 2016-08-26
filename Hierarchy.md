@@ -74,8 +74,8 @@ Hierarchy.check(<hierarchy spec>)  # checks whether input is valid according to 
 ```Python
 Hierarchy.apply_post_map(
     hierarchy_spec=<hierarchy spec>, 
-    state=<state for post_map>, 
     value_hierarchy=<value hierarchy (dict)>
+    state=<state for post_map (State)>,  # default the constant empty state
 )
 ```
 
@@ -131,7 +131,7 @@ merged_hierarchy == {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}}
 Hierarchy.traverse(
     hierarchy_spec=<hierarchy spec>, 
     line=<line (Line or dict)>, 
-    current_state=<current state (State)>, 
+    state=<current state (State)>,
     value_hierarchy=<value hierarchy (dict)>
 )
 ```
@@ -175,3 +175,15 @@ value_lines
 # ]
 ```
 
+### traverse_lines
+
+This is just the opposite of `flatten`. Grow the hierarchy from a list of "branches". Look at [read_lines](https://github.com/law-liet/uniRW/wiki/HReader#read_lines) in [HReader](https://github.com/law-liet/uniRW/wiki/HReader)
+
+```Python
+Hierarchy.traverse_lines(
+    hierarchy_spec=<hierarchy spec>,
+    value_lines=<a list of (name => value) dictionaries ([dict])>,
+    state=<the evolving state for reading>,
+    filter_f=<filter function>
+)
+```
