@@ -47,7 +47,7 @@ value_hierarchy  # something like:
 ## Read Lines
 ```Python
 HReader(<hierarchy spec>, <state>, <filter_f>).read_lines(
-  value_lines=<a list of (name => value) dictionaries>
+  value_lines=<a list of (name => value) dictionaries>,  # representing lines of a file
   apply_post_map=<apply post map or not (bool)>,  # default False
   carry_state=<mutate the input state or not>  # default False
 )
