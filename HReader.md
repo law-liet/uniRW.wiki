@@ -44,6 +44,29 @@ value_hierarchy  # something like:
 #   'Bob': {'Math': {'Grade': 3.5, 'Rank': 2}, 'CS': {'Grade': 4.0, 'Rank': 1}}
 ```
 
+## Read Lines
+```Python
+HReader(<hierarchy spec>, <state>, <filter_f>).read_lines(
+  value_lines=<a list of (name => value) dictionaries>
+  apply_post_map=<apply post map or not (bool)>,  # default False
+  carry_state=<mutate the input state or not>  # default False
+)
+```
+
+Almost the same as reading one file above. But instead of opening a file, we have a list of dictionaries representing the lines of a file.
+
+```Python
+hierarchy_spec = {name: {subject: [grade, rank]}}
+value_lines = [{'Name': 'Alice', 'Subject': 'Math', 'Rank': 1, 'Grade': 4.0},
+               {'Name': 'Bob', 'Subject': 'CS', 'Rank': 2, 'Grade': 3.8}]
+value_hierarchy = HReader(hierarchy_spec).read_lines(value_lines)
+value_hierarchy  
+# {'Alice': {'Math': {'Rank': 1, 'Grade': 4.0}}, 
+#  'Bob': {'CS': {'Rank': 2, 'Grade': 3.8}}}
+```
+
+You can use other packages to produce the data in the above format in `value_lines` and then use this function to do the rest of processing.
+
 ## Read Multiple Files
 
 ```Python
