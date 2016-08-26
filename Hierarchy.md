@@ -177,7 +177,7 @@ value_lines
 
 ### traverse_lines
 
-This is just the opposite of `flatten`. Grow the hierarchy from a list of "branches". Look at [read_lines](https://github.com/law-liet/uniRW/wiki/HReader#read_lines) in [HReader](https://github.com/law-liet/uniRW/wiki/HReader)
+This is just the opposite of `flatten`. Grow the hierarchy from a list of "branches". Look at [read_lines](https://github.com/law-liet/uniRW/wiki/HReader#read-lines) in [HReader](https://github.com/law-liet/uniRW/wiki/HReader)
 
 ```Python
 Hierarchy.traverse_lines(
