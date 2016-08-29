@@ -183,7 +183,7 @@ This is just the opposite of `flatten`. Grow the hierarchy from a list of "branc
 Hierarchy.traverse_lines(
     hierarchy_spec=<hierarchy spec>,
     value_lines=<a list of (name => value) dictionaries ([dict])>,
-    state=<the evolving state for reading>,
-    filter_f=<filter function>
+    state=<the evolving state for reading (State)>,
+    filter_f=<filter function>  # State * Line -> bool (explained in HReader)
 )
 ```
